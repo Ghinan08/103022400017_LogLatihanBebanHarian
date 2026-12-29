@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { validasiLatihan } from '../utils/latihan';
 
-export default function FormInputLatihan({ onTambah }) {
-  const [nama, setNama] = useState('');
-  const [target, setTarget] = useState('');
-  const [set, setSet] = useState('');
+export default function FormInputLatihan({ onTambah, draf }) {
+  const [nama, setNama] = useState(draf?.nama ?? '');
+  const [target, setTarget] = useState(draf?.target ?? '');
+  const [set, setSet] = useState(draf?.set ?? '');
 
   const [pesan, setPesan] = useState('');
 
