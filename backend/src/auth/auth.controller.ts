@@ -1,6 +1,6 @@
 import { Body, Controller, HttpCode, Post, UnauthorizedException, UseGuards } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
+import { Throttle, ThrottlerGuard } from '../rate-limit.guard.js';
 import { LoginDto } from './login.dto.js';
 
 @Controller('auth')
