@@ -25,9 +25,17 @@ export default function App() {
     [daftarLatihan, kataKunciTertunda],
   );
 
+  const [galat, setGalat] = useState('');
+
   const muatData = async () => {
-    const res = await fetch(`${API}/latihan`);
-    setDaftarLatihan(await res.json());
+    try {
+      const res = await fetch(`${API}/latihan`);
+      if (!res.ok) throw new Error();
+      setDaftarLatihan(await res.json());
+      setGalat('');
+    } catch {
+      setGalat('Server belum merespons. Tunggu sekitar 1 menit lalu muat ulang.');
+    }
   };
 
   useEffect(() => { muatData(); }, []);
@@ -44,9 +52,10 @@ export default function App() {
   return (
     <main style={{ maxWidth: '600px', margin: '0 auto', padding: '20px' }}>
       <Header />
+      {galat && <p role="alert">{galat}</p>}
       <StatistikSet daftarLatihan={daftarLatihan} />
       <AsistenAI api={API} onDraf={(d) => setDraf({ ...d, id: Date.now() })} />
-      {/* key baru = form diisi ulang dengan draf. Belum ada yang disimpan. */}
+      {}
       <FormInputLatihan key={draf?.id ?? 'manual'} draf={draf} onTambah={tambahLatihan} />
       <input
         type="search"
@@ -64,6 +73,9 @@ export default function App() {
         jumlahTampil={jumlahTampil}
         onMuatLagi={() => setJumlahTampil((n) => n + PER_HALAMAN)}
       />
+      <footer style={{ marginTop: '20px', fontSize: '13px', textAlign: 'center' }}>
+        Tugas 14 · {import.meta.env.PROD ? 'Production' : 'Development'} · API: {new URL(API).host}
+      </footer>
     </main>
   );
 }
